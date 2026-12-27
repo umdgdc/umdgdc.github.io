@@ -2,7 +2,7 @@ name: Deploy site
 
 on:
   push:
-    branches: [eleventy-site]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
