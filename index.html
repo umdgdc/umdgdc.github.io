@@ -1,50 +1,12 @@
-<!DOCTYPE html>
-<html>
-    <head id="head"></head>
-    <body>
-        <!-- Navbar -->
-        <header id="header"></header>
+---
+layout: base.html
+---
 
-        <!-- Body -->
-        <div id="hero">
-            <h1>UMDGDC</h1>
-            <p>Game Development at the University of Maryland</p>
-            <a target="_blank" href="https://discord.gg/djtZR4M"><button>JOIN TODAY!</button></a>
-        </div>
-        <video id="hero-video" autoplay muted playsinline loop preload="auto" poster="/static/black.jpeg">
-            <source src="/static/gdc_vid.mp4" type="video/mp4">
-        </video>
-
-        <!-- Footer -->
-        <footer id="footer"></footer>
-    </body>
-    <script src="components/component_loader.js"></script>
-    <script>
-        const heroVideo = document.getElementById('hero-video');
-        heroVideo.muted = true; // force the property, not just the attribute
-
-        function tryPlay() {
-            const p = heroVideo.play();
-            if (p !== undefined) {
-                p.catch(err => {
-                    console.warn('Autoplay blocked:', err);
-                    // fallback: play on first user interaction
-                    document.addEventListener('click', () => heroVideo.play(), { once: true });
-                });
-            }
-        }
-
-        INTERVAL = null;
-        function manageVid() {
-            if (!heroVideo.paused) {
-                clearInterval(thisInterval);
-                return;
-            }
-            tryPlay();
-        }
-
-        window.onload = function() {
-            INTERVAL = setInterval(manageVid, 500);
-        }
-    </script>
-</html>
+<div id="hero">
+    <h1>UMDGDC</h1>
+    <p>Game Development at the University of Maryland</p>
+    <a target="_blank" href="https://discord.gg/djtZR4M"><button>JOIN TODAY!</button></a>
+</div>
+<video autoplay muted loop playsinline poster="static/black.jpeg">
+    <source src="static/gdc_vid.mp4" type="video/mp4">
+</video>

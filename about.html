@@ -1,176 +1,89 @@
-<!DOCTYPE html>
-<html>
-    <head id="head"></head>
-    <body>
-        <!-- Navbar -->
-        <header id="header"></header>
-        <br>
-        <br>
-        <br>
-        <br>
+---
+layout: base.html
+permalink: /about.html
+team:
+  - name: Declan Scott
+    role: President
+    handle: datoneguy246
+    photo: declan.png
+    focus: center 60%
+    links:
+      - { icon: linkedin.png, url: "https://www.linkedin.com/in/djscottumd/" }
+      - { icon: itch_bw.svg, url: "https://datoneguy246.itch.io/" }
+  - name: Kadan Knapp
+    role: Vice President
+    handle: Chadvader29
+    photo: kadan.png
+    links:
+      - { icon: steam.png, url: "https://store.steampowered.com/app/2679270/Rutabaga_Desert_Storm/" }
+      - { icon: ytube.svg, url: "https://youtube.com/@indomitableinteractive?si=V-nXkTOJb46EnvcW" }
+      - { icon: instagram.svg, url: "https://www.instagram.com/indomitable_interactive?igsh=MXBrdmk0c2ZtODYwZQ%3D%3D&utm_source=qr" }
+  - name: Cooper Bennett
+    role: Treasurer
+    handle: syffin
+    photo: cooper.jpg
+    links:
+      - { icon: ytube.svg, url: "https://www.youtube.com/@syffinDEV" }
+      - { icon: linkedin.png, url: "https://www.linkedin.com/in/cooper-bennett/" }
+      - { icon: itch_bw.svg, url: "https://syffin.itch.io/" }
+  - name: Haroon Amanullah
+    role: Social Media Manager
+    handle: theroonguy
+    photo: haroon.jpeg
+  - name: Dylan Simmons
+    role: Officer
+    handle: miniman
+    photo: dylan.png
+    links:
+      - { icon: linkedin.png, url: "https://www.linkedin.com/in/dylan-simmons-4255492b8/" }
+  - name: Leo Suber
+    role: Officer
+    handle: lionofcork
+    photo: leo.png
+    links:
+      - { icon: linkedin.png, url: "https://www.linkedin.com/in/leo-suber-435669249" }
+  - name: Ryan Shechtman
+    role: Officer
+    handle: raxisgreat
+    photo: ryan.jpeg
+    links:
+      - { icon: itch_bw.svg, url: "https://raxisgreat.itch.io/" }
+      - { icon: linkedin.png, url: "https://www.linkedin.com/in/ryanshechtman/" }
+---
+<br><br><br><br><br>
 
-        <!-- Body -->
-        <br>
-        <div id="about">
-            <h4>ABOUT US:</h4>
-            <p><strong>UMD GDC</strong> is the premier game development student org at the University of Maryland, College Park.
-            As a diverse community of programmers, artists, composers, and writers, we are dedicated to the advancement of game development within
-            the student community.<br><br>There are <u>zero</u> restrictions for joining. Whether you're a beginner or a seasoned pro, come and join us!</p>
-        </div>
-        <br>
+<div id="about">
+    <h4>ABOUT US:</h4>
+    <p><strong>UMD GDC</strong> is the premier game development student org at the University of Maryland, College Park.
+    As a diverse community of programmers, artists, composers, and writers, we are dedicated to the advancement of game development within
+    the student community.<br><br>There are <u>zero</u> restrictions for joining. Whether you're a beginner or a seasoned pro, come and join us!</p>
+</div>
+<br>
 
-        <div id="team">
-            <h4>OUR TEAM:</h4>
-            <br>
-            <br>
+<div id="team">
+    <h4>OUR TEAM:</h4>
+    <br><br>
 
-            <div class="row g-4 justify-content-center">
-                <div class="col-12 col-md-4 col-lg-3">
-                    <div class="id-card">
-                        <br>
-                        <img src="static/team/declan.png" style="object-position: center 60%;">
-                        <br>
-                        <br>
-                        <h5>Declan Scott</h5>
-                        <p><i>President</i></p>
-                        <p><i>datoneguy246</i></p>
-                        <div>
-                            <a href="https://www.linkedin.com/in/djscottumd/" target="_blank"><img src="static/img/linkedin.png"></a>
-                            <a href="https://datoneguy246.itch.io/" target="_blank"><img src="static/img/itch_bw.svg"></a>
-                        </div>
-                    </div>
-                    <br>
-                </div>
-
-                <div class="col-12 col-md-4 col-lg-3">
-                    <div class="id-card">
-                        <br>
-                        <img src="static/team/kadan.png">
-                        <br>
-                        <br>
-                        <h5>Kadan Knapp</h5>
-                        <p><i>Vice President</i></p>
-                        <p><i>Chadvader29</i></p>
-                        <div>
-                            <a href="https://store.steampowered.com/app/2679270/Rutabaga_Desert_Storm/" target="_blank"><img src="static/img/steam.png"></a>
-                            <a href="https://youtube.com/@indomitableinteractive?si=V-nXkTOJb46EnvcW" target="_blank"><img src="static/img/ytube.svg"></a>
-                            <a href="https://www.instagram.com/indomitable_interactive?igsh=MXBrdmk0c2ZtODYwZQ%3D%3D&utm_source=qr" target="_blank"><img src="static/img/instagram.svg"></a>
-                        </div>
-                    </div>
-                    <br>
-                </div>
+    <div class="row g-4 justify-content-center">
+        {% for member in team %}
+        <div class="col-12 col-md-4 col-lg-3">
+            <div class="id-card">
                 <br>
-                <div class="col-12 col-md-4 col-lg-3" style="object-position: center 60%;">
-                    <div class="id-card">
-                        <br>
-                        <img src="static/team/cooper.jpg">
-                        <br>
-                        <br>
-                        <h5>Cooper Bennett</h5>
-                        <p><i>Treasurer</i></p>
-                        <p><i>syffin</i></p>
-                        <div>
-                            <a href="https://www.youtube.com/@syffinDEV" target="_blank"><img src="static/img/ytube.svg"></a>
-                            <a href="https://www.linkedin.com/in/cooper-bennett/" target="_blank"><img src="static/img/linkedin.png"></a>
-                            <a href="https://syffin.itch.io/" target="_blank"><img src="static/img/itch_bw.svg"></a>
-                        </div>
-                    </div>
-                    <br>
+                <img src="/static/team/{{ member.photo }}" alt="{{ member.name }}"{% if member.focus %} style="object-position: {{ member.focus }};"{% endif %}>
+                <br><br>
+                <h5>{{ member.name }}</h5>
+                <p><i>{{ member.role }}</i></p>
+                <p><i>{{ member.handle }}</i></p>
+                <div>
+                    {% for link in member.links %}
+                    <a href="{{ link.url }}" target="_blank"><img src="/static/img/{{ link.icon }}" alt=""></a>
+                    {% endfor %}
                 </div>
-                <div class="col-12 col-md-4 col-lg-3">
-                    <div class="id-card">
-                        <br>
-                        <img src="static/team/haroon.jpeg">
-                        <br>
-                        <br>
-                        <h5>Haroon Amanullah</h5>
-                        <p><i>Social Media Manager</i></p>
-                        <p><i>theroonguy</i></p>
-                        <div>
-                            <a></a>
-                        </div>    
-                    </div>
-                    <br>
-                </div>
-                <br>
-                <div class="col-12 col-md-4 col-lg-3">
-                    <div class="id-card">
-                        <br>
-                        <img src="static/team/dylan.png">
-                        <br>
-                        <br>
-                        <h5>Dylan Simmons</h5>
-                        <p><i>Officer</i></p>
-                        <p><i>miniman</i></p>
-                        <div>
-                            <a href="https://www.linkedin.com/in/dylan-simmons-4255492b8/" target="_blank"><img src="static/img/linkedin.png"></a>
-                        </div>
-                    </div>
-                    <br>
-                </div>
-
-                <div class="col-12 col-md-4 col-lg-3">
-                    <div class="id-card">
-                        <br>
-                        <img src="static/team/leo.png">
-                        <br>
-                        <br>
-                        <h5>Leo Suber</h5>
-                        <p><i>Officer</i></p>
-                        <p><i>lionofcork</i></p>
-                        <div>
-                            <a href="https://www.linkedin.com/in/leo-suber-435669249" target="_blank"><img src="static/img/linkedin.png"></a>
-                        </div>
-                    </div>
-                    <br>
-                </div>
-                <br>
-                <div class="col-12 col-md-4 col-lg-3">
-                    <div class="id-card">
-                        <br>
-                        <img src="static/team/ryan.jpeg">
-                        <br>
-                        <br>
-                        <h5>Ryan Shechtman</h5>
-                        <p><i>Officer</i></p>
-                        <p><i>raxisgreat</i></p>
-                        <div>
-                            <a href="https://raxisgreat.itch.io/" target="_blank"><img src="static/img/itch_bw.svg"></a>
-                            <a href="https://www.linkedin.com/in/ryanshechtman/" target="_blank"><img src="static/img/linkedin.png"></a>
-                        </div>
-                    </div>
-                    <br>
-                </div>
-                <div class="col-12 col-md-4 col-lg-3">
-                    <div class="id-card">
-                        <br>
-                        <img src="static/team/peter.png">
-                        <br>
-                        <br>
-                        <h5>Peter D'Amico</h5>
-                        <p><i>Officer</i></p>
-                        <p><i>peterdiv</i></p>
-                        <div>
-                            <a href="https://peter-makes-games.itch.io/" target="_blank"><img src="static/img/itch_bw.svg"></a>
-                            <a href="https://www.linkedin.com/in/william-damico-74327a408/" target="_blank"><img src="static/img/linkedin.png"></a>
-                            <a href="https://github.com/PeterCodesSoftware" target="_blank"><img src="static/img/github.png"></a>
-                        </div>
-                    </div>
-                    <br>
-                </div>
-                <br>
             </div>
-
+            <br>
         </div>
+        {% endfor %}
+    </div>
+</div>
 
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-
-        <!-- Footer -->
-        <footer id="footer"></footer>
-    </body>
-    <script src="components/component_loader.js"></script>
-</html>
+<br><br><br><br><br>
