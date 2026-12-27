@@ -1,10 +1,41 @@
+/* OFFICIAL GDC COLOR SCHEME */
+/* ---- */
 :root{
     --blue-grey: #27272d;
     --main-red: #BA3B21;
     --secondary-red: #F55C21;
     --logo-red: #E31836;
+
     --header-h: 32px;
+    --pixel-size: 8px;
 }
+/* ---- */
+
+/* PAGE TRANSITIONS VIA VIEW TRANSITION API */
+/* ---- */
+@view-transition {
+  navigation: auto;
+}
+
+@property --block {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  mask-image: conic-gradient(from 270deg at var(--block) var(--block), #000 25%, #0000 0);
+  mask-size: var(--pixel-size) var(--pixel-size);
+  animation: blocks .8s steps(16) both;
+}
+
+@keyframes blocks {
+  from { --block: 0px; }
+  to   { --block: var(--pixel-size); }
+}
+/* ---- */
 
 html, body {
     background-color: var(--blue-grey);
@@ -62,17 +93,11 @@ footer img, .id-card a img {
     text-align: left;
 }
 
-/* .col-12.col-md-4.col-lg-3 {
-  padding-left: 0.75rem; 
-  padding-right: 0.75rem;
-  margin: auto;
-} */
-
 .row {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center; /* centers cards */
-    gap: 1.5rem;            /* constant horizontal & vertical spacing */
+    justify-content: center;
+    gap: 1.5rem;
 }
 
 button {
@@ -95,7 +120,7 @@ button {
     transform: translate(-50%, -50%); 
     color: white; 
     text-align: center; 
-    z-index: 10; /* above the video */
+    z-index: 10;
 }
 
 video {
@@ -105,8 +130,8 @@ video {
     left: 0;
     width: 100vw;
     height: 100vh;
-    object-fit: cover;    /* fills the screen without distortion */
-    z-index: -1;          /* send it behind everything */
+    object-fit: cover;
+    z-index: -1;
 }
 
 .id-card {
@@ -128,10 +153,7 @@ video {
     border-radius: 50px;
 }
 
-/* #contacts hr {
-    width: auto;
-    margin: auto;
-    border: 10px solid black;
-    color: black;
-    background-color: black;
-} */
+.page-tab:hover {
+    text-decoration: underline;
+    user-select: none;
+}

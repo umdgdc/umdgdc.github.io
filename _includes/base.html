@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UMDGDC</title>
+            
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="static/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="static/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="static/favicon/favicon-16x16.png">
+    <link rel="manifest" href="static/favicon/site.webmanifest">
+
+    <!-- Bootstrap Import -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Press+Start+2P|Roboto|Do+Hyeon" rel="stylesheet">
+    <link href="./style.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="fixed-top">
+            <nav class="navbar navbar-expand-lg">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="./index.html"><img src="./static/img/gdc_logo.png"></a>
+                    <div>
+                        <a class="page-tab" href="./about.html">ABOUT</a>
+                        <a class="page-tab" target="_blank" href="https://terps-making-games.itch.io/">GAMES</a>
+                    </div>
+                </div>
+            </nav>
+            <hr>
+        </div>
+    </header>
+    {{ content }}
+    <footer>
+        <!-- Contacts -->
+        <br>
+        <div id="contacts">
+            <a target="_blank" href="mailto:umdgamedevclub@gmail.com"><img src="static/img/email.svg"></a>
+            <a target="_blank" href="https://discord.gg/djtZR4M"><img src="static/img/discord.svg"></a>
+            <a target="_blank" href="https://www.instagram.com/umd_gamedev_club/"><img src="static/img/instagram.svg"></a>
+        </div>
+        <p id="cpr"></p>
+    </footer>
+    <script>
+        // add date to footer
+        var date = new Date();
+        var copy = document.getElementById("cpr");
+        var copy_txt = document.createTextNode("© UMDGDC " + date.getFullYear());
+        copy.appendChild(copy_txt);
+    </script>
+</body>
+</html>
