@@ -192,6 +192,7 @@ video {
     background-color: var(--darker-grey);
     border-radius: 2px;
     scrollbar-width: none;
+    justify-content: safe center;
 }
 
 .hscroll::-webkit-scrollbar {
