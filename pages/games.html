@@ -1,0 +1,116 @@
+---
+projects:
+  - name: Germs, Disease, & Contamination
+    semester: Fall 2026
+    image: gdc.png
+    url: https://gdc.umd.edu/GermsDiseaseContamination/
+  - name: WizardWare
+    semester: Fall 2025
+    image: wizardware.png
+    url: https://terps-making-games.itch.io/wizardware
+---
+<!-- Member showcase is pulled from itch.io api automatically -->
+
+<br><br><br><br><br>
+
+<!-- Custom Styling for the itch banner -->
+<style> 
+    .itch-banner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        width: 50%;
+        min-height: 160px;
+        margin: 2rem auto;
+        padding: 2rem;
+        box-sizing: border-box;
+        background-color: var(--main-red);
+        border: 6px solid var(--secondary-red);
+        border-radius: 16px;
+        color: whitesmoke;
+        text-decoration: none;
+        text-align: left;
+    }
+
+    .itch-banner:hover,
+    .itch-banner:focus-visible {
+        background-color: var(--secondary-red);
+        color: whitesmoke;
+        transform: translateY(-4px);
+    }
+
+    .itch-banner img {
+        width: 64px;
+    }
+
+    .itch-banner strong {
+        display: block;
+        font-size: 20px;
+        margin-bottom: 0.75rem;
+    }
+
+    .itch-banner small {
+        font-size: 10px;
+    }
+
+    @media (max-width: 700px) {
+        .itch-banner {
+            width: 90%;
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="blurb">
+    <h4>OUR GAMES:</h4>
+    <br>
+
+    <h6>CLUB PROJECTS:</h6>
+    <div class="hscroll d-flex flex-nowrap overflow-x-auto gap-3 p-3">
+        {% assign copies = 1 %}
+        {% if projects.length > 4 %} <!-- 4 is arbitrarily chosen really based off the width of the hscroll -->
+            {% assign copies = 2 %}
+        {% endif %}
+
+        {% for i in (1..copies) %}
+        {% for proj in projects %}
+        <a class="card flex-shrink-0" href="{{ proj.url }}" target="_blank">
+            <img class="card-img-top project-img" src="/static/projects/{{ proj.image }}" alt="{{ proj.name }}">
+            <div class="card-body">
+                <h6 class="card-title">{{ proj.name }}</h6>
+                <p class="xtra-small">{{ proj.semester }}</p>
+            </div>
+        </a>
+        {% endfor %}
+        {% endfor %}
+    </div>
+    <br>
+
+    <h6>GAMES BY OUR MEMBERS:</h6>
+    <div class="hscroll d-flex flex-nowrap overflow-x-auto gap-3 p-3">
+        {% for i in (1..2) %}
+            {% for game_info in fetchShowcase.collection_games %}
+            <a class="card flex-shrink-0" href="{{ game_info.game.url }}" target="_blank">
+                <img class="card-img-top project-img" src="{{ game_info.game.cover_url }}" alt="{{ game_info.game.title }}">
+                <div class="card-body">
+                    <h6 class="card-title">{{ game_info.game.title }}</h6>
+                    <p class="xtra-small">{{ game_info.game.author }}</p>
+                </div>
+            </a>
+            {% endfor %}
+        {% endfor %}
+    </div>
+
+    <br>
+</div>
+<br>
+
+<a class="itch-banner" href="https://terps-making-games.itch.io/" target="_blank">
+    <img src="/static/img/itch_bw.svg" alt="">
+    <span>
+        <strong>WANT TO SEE MORE?</strong>
+        <small>See our entire archive of club games on itch.io</small>
+    </span>
+</a>

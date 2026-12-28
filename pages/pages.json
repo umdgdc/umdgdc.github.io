@@ -1,0 +1,4 @@
+{
+    "layout": "base.html",
+    "permalink": "{{ page.filePathStem | remove_first: '/pages' }}.html"
+}

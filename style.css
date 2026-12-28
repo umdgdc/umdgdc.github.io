@@ -2,6 +2,7 @@
 /* ---- */
 :root{
     --blue-grey: #27272d;
+    --darker-grey:#1b1b1f;
     --main-red: #BA3B21;
     --secondary-red: #F55C21;
     --logo-red: #E31836;
@@ -49,9 +50,12 @@ nav {
     background-color: black;
 }
 
+a {
+    text-decoration: none;
+}
+
 nav a {
     color: whitesmoke;
-    text-decoration: none;
     margin-right: 3vh;
 }
 
@@ -87,7 +91,7 @@ footer img, .id-card a img {
     font-size: 14px;
 }
 
-#about, #team {
+.blurb {
     width: 50%;
     margin: auto;
     text-align: left;
@@ -153,7 +157,78 @@ video {
     border-radius: 50px;
 }
 
+.project-img {
+    aspect-ratio: 347 / 275; /* uhhh... hyper-specific but that's the way this worked out */
+    object-fit: cover;
+    object-position: center middle;
+    border-radius: 0px;
+}
+
+.card {
+    border-radius: 0px; /* Overwriting bootstrap... */
+    border: whitesmoke solid 2px;
+    background-color: whitesmoke;
+    aspect-ratio: 11 / 12;
+    align-self: flex-start;
+    overflow: hidden;
+    width: 17rem;
+}
+
+.card-title {
+    font-size: small;
+}
+
+.card:hover {
+    border: var(--secondary-red) solid 2px;
+    transform: translateY(-2px);
+}
+
 .page-tab:hover {
     text-decoration: underline;
     user-select: none;
+}
+
+.hscroll {
+    background-color: var(--darker-grey);
+    border-radius: 2px;
+    scrollbar-width: none;
+}
+
+.hscroll::-webkit-scrollbar {
+    display: none;
+}
+
+.xtra-small {
+    font-size: 10px;
+    color: gray;
+    margin: 0px;
+}
+
+/* SCROLLBAR CUSTOMIZATION */
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+    width: 14px;
+    height: 14px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+    background: black;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--main-red);
+    border: 3px solid black;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-red);
+}
+
+/* Firefox and others without ::-webkit-scrollbar */
+@supports not selector(::-webkit-scrollbar) {
+    * {
+        scrollbar-color: var(--main-red) black;
+    }
 }

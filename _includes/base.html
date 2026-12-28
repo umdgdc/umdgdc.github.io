@@ -27,7 +27,8 @@
                     <a class="navbar-brand" href="./index.html"><img src="./static/img/gdc_logo.png"></a>
                     <div>
                         <a class="page-tab" href="./about.html">ABOUT</a>
-                        <a class="page-tab" target="_blank" href="https://terps-making-games.itch.io/">GAMES</a>
+                        <a class="page-tab" href="./games.html">GAMES</a>
+                        <!-- <a class="page-tab" target="_blank" href="https://terps-making-games.itch.io/">GAMES</a> -->
                     </div>
                 </div>
             </nav>
@@ -35,6 +36,9 @@
         </div>
     </header>
     {{ content }}
+    <script>
+        {% include "autoscroller.js" %}
+    </script>
     <footer>
         <!-- Contacts -->
         <br>
