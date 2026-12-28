@@ -175,7 +175,7 @@ video {
 }
 
 .card-title {
-    font-size: small;
+    font-size: clamp(0.6rem, 0.4cqw, 0.8rem);
 }
 
 .card:hover {
@@ -202,7 +202,7 @@ video {
 .xtra-small {
     font-size: 10px;
     color: gray;
-    margin: 0px;
+    margin-top: 0px;
 }
 
 /* SCROLLBAR CUSTOMIZATION */
