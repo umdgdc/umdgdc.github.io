@@ -6,8 +6,10 @@
     --main-red: #BA3B21;
     --secondary-red: #F55C21;
     --logo-red: #E31836;
+    --text-color: whitesmoke;
 
     --header-h: 32px;
+    --footer-h: 48px;
     --pixel-size: 8px;
 }
 /* ---- */
@@ -41,8 +43,12 @@
 html, body {
     background-color: var(--blue-grey);
     font-family: "Press start 2P";
-    color: whitesmoke;
+    color: var(--text-color);
     text-align: center;
+}
+
+body {
+    padding-bottom: var(--footer-h);
 }
 
 nav {
@@ -54,9 +60,10 @@ a {
     text-decoration: none;
 }
 
-nav a {
-    color: whitesmoke;
+.navbar-nav a {
+    color: var(--text-color);
     margin-right: 3vh;
+    text-align: left;
 }
 
 nav img {
@@ -69,6 +76,7 @@ hr {
     width: 100%;
     height: 4px;
     margin: 0%;
+    border: var(--logo-red) 1px solid;
 }
 
 footer {
@@ -107,7 +115,7 @@ footer img, .id-card a img {
 button {
     background-color: var(--main-red);
     border: 2px solid var(--secondary-red);
-    color: whitesmoke;
+    color: var(--text-color);
     border-radius: 20px;
     text-align: center;
 }
@@ -186,6 +194,7 @@ video {
 .page-tab:hover {
     text-decoration: underline;
     user-select: none;
+    color: var(--text-color);
 }
 
 .hscroll {

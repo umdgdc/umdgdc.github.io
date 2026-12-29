@@ -69,12 +69,6 @@ projects:
 
     <h6>CLUB PROJECTS:</h6>
     <div class="hscroll d-flex flex-nowrap overflow-x-auto gap-3 p-3">
-        {% assign copies = 1 %}
-        {% if projects.length > 4 %} <!-- 4 is arbitrarily chosen really based off the width of the hscroll -->
-            {% assign copies = 2 %}
-        {% endif %}
-
-        {% for i in (1..copies) %}
         {% for proj in projects %}
         <a class="card flex-shrink-0" href="{{ proj.url }}" target="_blank">
             <img class="card-img-top project-img" src="/static/projects/{{ proj.image }}" alt="{{ proj.name }}">
@@ -84,22 +78,19 @@ projects:
             </div>
         </a>
         {% endfor %}
-        {% endfor %}
     </div>
     <br>
 
     <h6>GAMES BY OUR MEMBERS:</h6>
     <div class="hscroll d-flex flex-nowrap overflow-x-auto gap-3 p-3">
-        {% for i in (1..2) %}
-            {% for game_info in fetchShowcase.collection_games %}
-            <a class="card flex-shrink-0" href="{{ game_info.game.url }}" target="_blank">
-                <img class="card-img-top project-img" src="{{ game_info.game.cover_url }}" alt="{{ game_info.game.title }}">
-                <div class="card-body">
-                    <h6 class="card-title">{{ game_info.game.title }}</h6>
-                    <p class="xtra-small">{{ game_info.game.author }}</p>
-                </div>
-            </a>
-            {% endfor %}
+        {% for game_info in fetchShowcase.collection_games %}
+        <a class="card flex-shrink-0" href="{{ game_info.game.url }}" target="_blank">
+            <img class="card-img-top project-img" src="{{ game_info.game.cover_url }}" alt="{{ game_info.game.title }}">
+            <div class="card-body">
+                <h6 class="card-title">{{ game_info.game.title }}</h6>
+                <p class="xtra-small">{{ game_info.game.author }}</p>
+            </div>
+        </a>
         {% endfor %}
     </div>
 
