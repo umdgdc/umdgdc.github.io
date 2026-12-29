@@ -1,0 +1,7 @@
+/* SPECIFIC CSS ALTERATIONS FOR MOBILE SCREENS */
+/* Applied on top of the regular style.css */
+@media (max-width: 1100px) {
+  .blurb {
+    width: 90%;
+  }
+}
